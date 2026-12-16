@@ -49,7 +49,7 @@ Godot calls the loader where it would normally call the game. The loader:
 - starts its log, `MelvorModLoader.log` in the game folder (rewritten on every start);
 - finds the game's data folder, `data_GamesByMalcs.Melvor2_windows_x86_64`;
 - teaches .NET where to find the game's DLLs and, later, each mod's folder;
-- performs the four standard steps every Godot C# game performs at start, with the game's own assembly as the
+- performs the standard steps every Godot C# game performs at start, with the game's own assembly as the
   one that holds the scripts.
 
 At this point the game runs normally. It does not know the loader exists.

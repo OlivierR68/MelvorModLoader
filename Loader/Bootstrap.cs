@@ -70,7 +70,7 @@ internal static class Bootstrap
         StartLoader();
     }
 
-    // The same four steps Godot generates as the entry point of every C# game (GodotPlugins.Game.Main),
+    // The same steps Godot generates as the entry point of every C# game (GodotPlugins.Game.Main),
     // with the game's own assembly registered as the one that holds the game scripts.
     [MethodImpl(MethodImplOptions.NoInlining)]
     static void StartGame(nint godotDllHandle, nint outManagedCallbacks, nint unmanagedCallbacks, int unmanagedCallbacksSize)
@@ -78,6 +78,9 @@ internal static class Bootstrap
         DllImportResolver resolver = new Godot.NativeInterop.GodotDllImportResolver(godotDllHandle).OnResolveDllImport;
         NativeLibrary.SetDllImportResolver(typeof(Godot.GodotObject).Assembly, resolver);
         Godot.NativeInterop.NativeFuncs.Initialize(unmanagedCallbacks, unmanagedCallbacksSize);
+        // Godot 4.8 (game 0.11.9) needs this next; by reflection, since older versions do not have it (issue #12).
+        typeof(Godot.GodotObject).Assembly.GetType("Godot.NativeInterop.Marshaling")
+            ?.GetMethod("Initialize", Type.EmptyTypes)?.Invoke(null, null);
         Godot.Bridge.ManagedCallbacks.Create(outManagedCallbacks);
         Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(typeof(GamesByMalcs.Melvor2.Game).Assembly);
     }
